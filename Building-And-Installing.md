@@ -184,3 +184,12 @@ To run a non-basic test in 32-bit mode:
 cd $rr/src/test
 bash $test.run $test_32
 ```
+
+### Interpreting output of failing tests with verbose output
+
+#### Timeouts
+
+Watch out for a line like `171: timeout 120 exceeded`. That means a single recording or replaying of a test controlled by `test-monitor` took longer than 120 seconds. This can happen if some tests are run at aged hardware.
+Or the test really got stuck - maybe compare it with the running time of a working git revision or system. 
+
+If `test-monitor` hits this timeout it appends a huge amount of information describing the current state of the current processes still running. And following is the attempt to kill the test processes and might lead to a rr crash, which is just caused by gdb inducing the `force_close_record_session` into rr being in an bad state for it. The maybe more helpful information is the backtraces that get written before the `force_close_record_session`.
