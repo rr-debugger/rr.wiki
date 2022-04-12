@@ -182,6 +182,10 @@ This isn't a record/replay tool per se, but rather creates a framework on which 
 * does Dune expose some kind of interrupting programmable hwtimer?
 </blockquote>
 
+== Deterministic execution ==
+
+[https://dl.acm.org/doi/pdf/10.1145/3373376.3378519 Reproducible Containers] Ryan Newton et al.
+
 == Checkpointing ==
 
 [https://criu.org/Main_Page CRIU checkpointing of user-space Linux processes]
