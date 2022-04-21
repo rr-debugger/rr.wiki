@@ -138,6 +138,8 @@ rr replay -e
 </pre>
 and then step or run backwards from that point to the section you're trying to debug.
 
+The -e replay flag can be combined with -f/-p to go to the end of a particular process.
+
 If you just want to replay your recording without attaching a debugger client, invoke
 <pre>
 rr -M replay -a
