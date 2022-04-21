@@ -132,6 +132,12 @@ If you want to restart replay at a different event, you can pass the event numbe
 --------------------------------------------------
 </pre>
 
+If your recording was long and ended in a crash or misbehaviour at the end of the recording, and you want to start debugging right at that crash at the end, you can use the replay -e option to enter the debugger where the process exits or the recording ends:
+<pre>
+rr replay -e
+</pre>
+and then step or run backwards from that point to the section you're trying to debug.
+
 If you just want to replay your recording without attaching a debugger client, invoke
 <pre>
 rr -M replay -a
