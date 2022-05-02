@@ -5,13 +5,14 @@ Fedora
 sudo dnf install \
   ccache cmake make gcc gcc-c++ gdb libgcc libgcc.i686 \
   glibc-devel glibc-devel.i686 libstdc++-devel libstdc++-devel.i686 libstdc++-devel.x86_64 \
-  python3-pexpect man-pages ninja-build capnproto capnproto-libs capnproto-devel
+  python3-pexpect man-pages ninja-build capnproto capnproto-libs capnproto-devel \
+  zlib-devel
 ```
 Ubuntu
 ```bash
 sudo apt-get install ccache cmake make g++-multilib gdb \
   pkg-config coreutils python3-pexpect manpages-dev git \
-  ninja-build capnproto libcapnp-dev
+  ninja-build capnproto libcapnp-dev zlib1g-dev
 ```
 On some old distros such as Ubuntu 14.04 `libcapnp-dev` doesn't include `capnp.pc`. To build rr on such distros, manually install `capnproto` using [the instructions here](https://capnproto.org/install.html#installation-unix).
 
