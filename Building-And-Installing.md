@@ -193,3 +193,5 @@ Watch out for a line like `171: timeout 120 exceeded`. That means a single recor
 Or the test really got stuck - maybe compare it with the running time of a working git revision or system. 
 
 If `test-monitor` hits this timeout it appends a huge amount of information describing the current state of the current processes still running. And following is the attempt to kill the test processes and might lead to a rr crash, which is just caused by gdb inducing the `force_close_record_session` into rr being in an bad state for it. The maybe more helpful information is the backtraces that get written before the `force_close_record_session`.
+
+Sometime the diagnostic process `test-monitor` use to print the status of the process may also hang which causes the whole test run to hang indefinitely. While this behavior may be useful for manually attaching a debugger to identify the problem, the environment variable `RR_TEST_DIAGNOSE_TIMEOUT` can be used to set a timeout (in seconds) for each of the diagnostic process and allow the whole test suite to finish.
