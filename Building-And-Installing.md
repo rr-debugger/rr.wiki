@@ -18,12 +18,12 @@ On some old distros such as Ubuntu 14.04 `libcapnp-dev` doesn't include `capnp.p
 
 ## Project building
 
-rr uses the CMake build system, which is able to generate multiple build environments.  This enables you to choose whichever build driver you prefer to use.  The commands below show building rr in a separate `obj` directory.  This is recommended because `cmake` generates a *lot* of auxiliary files.:
+rr uses the CMake build system, which is able to generate multiple build environments.  This enables you to choose whichever build driver you prefer to use.  The commands below show building rr in a separate `obj` directory.  This is recommended because `cmake` generates a *lot* of auxiliary files. A fully optimized rr build requires the CMake parameter `-DCMAKE_BUILD_TYPE=Release`. If you intend to work on rr this can be omitted, alternatively you can use `-DCMAKE_BUILD_TYPE=RelWithDebInfo` if you want optimizations and debug info.:
 
 ```bash
 git clone https://github.com/rr-debugger/rr.git
 mkdir obj && cd obj
-cmake ../rr
+cmake -DCMAKE_BUILD_TYPE=Release ../rr
 ```
 
 Then to use `make` and the system default compiler to build:
@@ -34,7 +34,7 @@ sudo make install
 
 Or to use clang and Ninja to build (faster!):
 ```bash
-CC=clang CXX=clang++ cmake -G Ninja ../rr
+CC=clang CXX=clang++ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ../rr
 cmake --build .
 sudo cmake --build . --target install
 ```
@@ -43,7 +43,7 @@ RHEL7/CentOS7 with EPEL requires installing `python36-pexpect` and running `cmak
 To use Eclipse:
 ```bash
 mkdir obj && cd obj
-cmake -G "Eclipse CDT4 - Unix Makefiles" ../rr
+cmake -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Release ../rr
 ```
 
 Next, import the project into Eclipse.  By default Eclipse will automatically build the project when files change.  You can force Eclipse to rebuild the project by pressing Ctrl-B.
