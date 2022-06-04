@@ -46,5 +46,9 @@ https://twitter.com/chandlerc1024/status/879962014860193792
 
   -- @hsivonen (Henri Sivonen)
 
+> `rr` made it far easier to debug a highly publicized issue in PostgreSQL, described here: http://jepsen.io/analyses/postgresql-12.3. In general I have found that `rr` makes it considerably easier to debug complex race conditions. It typically isn't necessary for me to go to any trouble to keep the overhead manageable, so I don't find myself straining to work within the limitations of `rr` as a tool.
+
+  -- @petergeoghegan (Peter Geoghegan)
+
 ***
 _If you find rr useful, please add your testimonial here!_
