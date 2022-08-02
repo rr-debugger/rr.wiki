@@ -7,6 +7,7 @@ So far it has been validated to work on:
 - Ryzen 9 3900X, 3950X
 - Ryzen 9 5950X as of [9c5bc8fa](https://github.com/rr-debugger/rr/commit/9c5bc8fa5ee1deb9a4be65d79105a867e9930ece)
 - Ryzen 7 5800HS as of [030e34f8](https://github.com/rr-debugger/rr/commit/030e34f8f78ac32517552644e17ce2eb8cb42e20)
+- Ryzen 7 6800U as of [d4c0e64a8](https://github.com/rr-debugger/rr/commit/d4c0e64a8c0e5e72ba8ee5cc2191bf028e8b3cc1)
 - Ryzen 5 4600H
 - Threadripper 2950X, 3970X, 3990X
 
