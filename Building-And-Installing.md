@@ -1,6 +1,6 @@
 ## Packages
 
-`rr` is packaged by many Linux distributions, including [Ubuntu](https://packages.ubuntu.com/search?keywords=rr), [Debian](https://packages.debian.org/unstable/main/rr), [Fedora](https://packages.fedoraproject.org/pkgs/rr/rr/), and [Arch](https://aur.archlinux.org/packages/rr). Support for the latest hardware and kernel features may require building rr from Github master; see below.
+`rr` is packaged by many Linux distributions, including [Ubuntu](https://packages.ubuntu.com/search?keywords=rr), [Debian](https://packages.debian.org/unstable/main/rr), [Fedora](https://packages.fedoraproject.org/pkgs/rr/rr/), and [Arch](https://aur.archlinux.org/packages/rr). Support for the latest hardware and kernel features may require building rr from Github master.
 
 ## Dependencies installation
 
