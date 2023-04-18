@@ -144,6 +144,15 @@ See this [blog post](http://notes.secretsauce.net/notes/2017/02/24_interfacing-r
 
 [View demo](https://www.youtube.com/watch?v=WijcPxOang0) on YouTube.
 
+### Setting up [NeoVim](https://neovim.io/) for [Rust](https://www.rust-lang.org/).
+1. Install neovim and Rust
+2. Install the neovim plugin [vlopes11/rrust.nvim](https://github.com/vlopes11/rrust.nvim/)
+3. Install rr master or >= 5.6.0 (not tested with earlier versions, but may work)
+4. Record: Position on a test and run `:lua require('rrust').RustRRTestRecord()`
+5. Replay: Run `:lua require('rrust').RustRRTestReplay()`
+
+[Demo GIF](https://user-images.githubusercontent.com/8730839/231178300-5d999d5f-b0cd-48ad-a218-1836f0ac4521.gif)
+
 ### Debugging from a different host
 
 As gdbserver binds to INADDR_ANY by default and rr binds to localhost by default, any debugging, including IDE based, by default only work from the same machine. To allow debugging from another machine follow the steps above, but start the replay with `rr replay -h 0.0.0.0` (so other hosts may connect, too) and when attaching drop the `sysroot` part in the IDE. Note: GDB (on the local machine) will then read _all_ binaries via the remote connection, which may take some time and network io.
