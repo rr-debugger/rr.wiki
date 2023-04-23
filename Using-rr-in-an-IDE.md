@@ -9,6 +9,7 @@ Known to work:
 * [Eclipse](#setting-up-eclipse)
 * [emacs GUD/gdb-mi](#setting-up-emacs)
 * [gdbgui](#setting-up-gdbgui)
+* [Seer](#setting-up-seer)
 
 If your IDE does not run on the same machine as the replay: see [debugging from a different host](#debugging-from-a-different-host).
 
@@ -152,6 +153,24 @@ See this [blog post](http://notes.secretsauce.net/notes/2017/02/24_interfacing-r
 5. Replay: Run `:lua require('rrust').RustRRTestReplay()`
 
 [Demo GIF](https://user-images.githubusercontent.com/8730839/231178300-5d999d5f-b0cd-48ad-a218-1836f0ac4521.gif)
+
+### Setting up [seer](https://github.com/epasveer/seer)
+1. Install Seer
+2. Install rr master or >= 5.1.0 (not tested with earlier versions, but may work)
+3. Record something using rr
+4. In one terminal, run the *replay* command:
+```
+    $ rr replay -s 50505 -k
+    Launch gdb with
+    gdb '-l' '10000' '-ex' 'set sysroot /' '-ex' 'target extended-remote 127.0.0.1:50505' hellosegv
+```
+5. In another terminal, run Seer
+```
+   $ seergdb --rr localhost:50505
+```
+Check out Seer's RR Wiki.
+
+https://github.com/epasveer/seer/wiki/RR-and-Seer
 
 ### Debugging from a different host
 
