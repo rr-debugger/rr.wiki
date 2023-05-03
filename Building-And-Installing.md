@@ -18,7 +18,7 @@ sudo apt-get install ccache cmake make g++-multilib gdb \
   pkg-config coreutils python3-pexpect manpages-dev git \
   ninja-build capnproto libcapnp-dev zlib1g-dev
 ```
-On some old distros such as Ubuntu 14.04 `libcapnp-dev` doesn't include `capnp.pc`. To build rr on such distros, manually install `capnproto` using [the instructions here](https://capnproto.org/install.html#installation-unix).
+On some old distros such as Ubuntu 14.04 `libcapnp-dev` doesn't include `capnp.pc`. To build rr on such distros, manually install `capnproto` using [the instructions here](https://capnproto.org/install.html#installation-unix). You may need to accommodate `pkg-config` for your distro (e.g. by setting the `PKG_CONFIG_PATH` when invoking `cmake`); see [issue rr#2697](https://github.com/rr-debugger/rr/issues/2697) for more discussion.
 
 ## Project building
 
