@@ -141,7 +141,7 @@ See this [blog post](http://notes.secretsauce.net/notes/2017/02/24_interfacing-r
 1. Install gdbgui
 2. Install rr master or >= 5.1.0 (not tested with earlier versions, but may work)
 3. Record something using rr
-4. Replay: `gdbgui --rr`. Optionally specify the directory of the recording: `gdbgui DIRECTORY --rr`
+4. Replay: `gdbgui --gdb-cmd "rr replay --"`. Optionally specify the directory of the recording: `gdbgui DIRECTORY --gdb-cmd "rr replay --"`
 
 [View demo](https://www.youtube.com/watch?v=WijcPxOang0) on YouTube.
 
