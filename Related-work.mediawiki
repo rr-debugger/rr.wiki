@@ -102,9 +102,9 @@ Out of date with its observations on performance counter behavior, but first pap
 
 [https://temporal.io/blog/time-travel-debugging-production-code How durable execution does record & replay]
 
-- [https://temporal.io/ Temporal]
-- [https://cadenceworkflow.io/ Cadence]
-- [https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview?tabs=in-process,v3-model,v1-model&pivots=csharp Azure Durable Functions]
+* [https://temporal.io/ Temporal]
+* [https://cadenceworkflow.io/ Cadence]
+* [https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview?tabs=in-process,v3-model,v1-model&pivots=csharp Azure Durable Functions]
 
 == GUI-level Record And Replay ==
 
