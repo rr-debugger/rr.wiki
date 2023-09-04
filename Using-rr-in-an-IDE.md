@@ -158,15 +158,12 @@ See this [blog post](http://notes.secretsauce.net/notes/2017/02/24_interfacing-r
 1. Install Seer
 2. Install rr master or >= 5.1.0 (not tested with earlier versions, but may work)
 3. Record something using rr
-4. In one terminal, run the *replay* command:
 ```
-    $ rr replay -s 50505 -k
-    Launch gdb with
-    gdb '-l' '10000' '-ex' 'set sysroot /' '-ex' 'target extended-remote 127.0.0.1:50505' hellosegv
+    $ rr record -n --output-trace-dir=/path/to/rr/trace-directory  myprog arg1 arg2
 ```
-5. In another terminal, run Seer
+4. Run Seer. It will internally run 'rr replay'.
 ```
-   $ seergdb --rr localhost:50505
+   $ seergdb --rr /path/to/rr/trace-directory
 ```
 Check out Seer's RR Wiki.
 
