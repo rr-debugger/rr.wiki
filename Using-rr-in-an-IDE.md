@@ -8,6 +8,7 @@ Known to work:
 * [QtCreator](#setting-up-qtcreator)
 * [Eclipse](#setting-up-eclipse)
 * [emacs GUD/gdb-mi](#setting-up-emacs)
+* [NeoVim](#setting-up-neovim)
 * [gdbgui](#setting-up-gdbgui)
 * [Seer](#setting-up-seer)
 
@@ -145,7 +146,7 @@ See this [blog post](http://notes.secretsauce.net/notes/2017/02/24_interfacing-r
 
 [View demo](https://www.youtube.com/watch?v=WijcPxOang0) on YouTube.
 
-### Setting up [NeoVim](https://neovim.io/) for Rust, C++ and C.
+### Setting up [NeoVim](https://neovim.io/)
 1. Install neovim
 2. Install the neovim plugin [jonboh/nvim-dap-rr](https://github.com/jonboh/nvim-dap-rr/tree/main)
 3. Install rr master or >= 5.6.0
