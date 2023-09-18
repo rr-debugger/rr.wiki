@@ -54,5 +54,9 @@ https://twitter.com/chandlerc1024/status/879962014860193792
 > The inclusion of `rr` in our testing workflow has enabled us to unveil difficult bugs in our database software (MySQL). This is particularly useful when working with interdependent software like our backup tool, where the database's state affects the backup software's behavior. By integrating `rr`, we can deterministically capture and replay the state of both tools. This has resulted in significantly reduced troubleshooting times for complex issues. An example of a success case can be found in this article: https://www.percona.com/blog/replay-the-execution-of-mysql-with-rr-record-and-replay/ .
 
  -- @altmannmarcelo (Marcelo Altmann)
+
+> For a pretty long time, using gdb, i could not find the heap-buffer-overflow problem under the address sanitizer. Using rr allowed me to roll back in time to the moment the memory was allocated and quickly isolate the problem, since all addresses remained unchanged. Thank you very much for this wonderful tool.
+
+-- @antamel (Anton Melnikov)
 ***
 _If you find rr useful, please add your testimonial here!_
