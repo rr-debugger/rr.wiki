@@ -1,3 +1,5 @@
+**October 3, 2023**: [rr 5.7.0 released](https://github.com/mozilla/rr/releases/tag/5.7.0). Many bug fixes; no major new features.
+
 **August 7, 2022**: [rr 5.6.0 released](https://github.com/mozilla/rr/releases/tag/5.6.0). Many bug fixes; the major new feature is production-quality support for ARM Aarch64.
 
 **Sep 20, 2021**: [rr 5.5.0 released](https://github.com/mozilla/rr/releases/tag/5.5.0). Many bug fixes but no major new features.
