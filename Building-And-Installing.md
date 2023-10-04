@@ -68,11 +68,16 @@ For a quick check: [Will rr work on my system?](Will-rr-work-on-my-system)
 
 ### Supported hardware
 
-Supported microarchitectures are Intel architectures newer than Merom and Penryn, i.e. Nehalem and beyond.
+Supported CPUs are:
+* an Intel CPU with [Nehalem](https://en.wikipedia.org/wiki/Nehalem_%28microarchitecture%29) (2010) or later microarchitecture
+* certain AMD Zen or later processors (see https://github.com/rr-debugger/rr/wiki/Zen)
+* certain AArch64 microarchitectures (e.g. ARM Neoverse N1 or the Apple Silicon M-series)
+
+Note that you may have to pin the testsuite / your programs to specific cores, e.g. `taskset -c 0`; see [issue rr#3338](https://github.com/rr-debugger/rr/issues/3338) for more discussion.
 
 ### OS configuration
 
-Linux kernel 3.11 or higher is required (check with `uname -r`).
+Linux kernel 4.7 or higher is required (check with `uname -r`). rr 5.6.0 worked with kernel 3.11.
 
 `/proc/sys/kernel/perf_event_paranoid` must be <= 1 for rr to work efficiently (i.e. be able to use `perf` counters). Some distros set it to 2 or higher, in which case you either need to set it to 1 or use `rr record -n`, which is slow.  Temporarily change the setting by running
 ```bash
