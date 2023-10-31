@@ -6,7 +6,7 @@ If you can reproduce the bug by re-recording:
 * Try using Intel PT to check for control flow divergence; see below.
 * Try using memory checksums to identify changes in memory values before the divergence was detected.
 
-== Intel PT ==
+## Intel PT
 
 Make sure that the "max locked memory" limit is very high (e.g. 1073741824 KB). Then record with Intel PT data collection enabled, e.g.
 ```
