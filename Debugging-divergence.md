@@ -12,7 +12,7 @@ Make sure that the "max locked memory" limit is very high (e.g. 1073741824 KB). 
 ```
 rr record --intel-pt ls
 ```
-This captures the full tracee control flow into Intel's PT compressed trace representation.
+This captures the full tracee control flow into Intel's PT compressed trace representation. If you crash with an error about overflowing buffers, try increasing `PT_PERF_AUX_SIZE` in `PerfCounters.cc`. If you run out of memory, try reducing it.
 
 Install `libipt`. Build rr with `cmake -Dintel_pt_decoding=TRUE`. Then
 ```
