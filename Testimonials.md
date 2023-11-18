@@ -58,5 +58,10 @@ https://twitter.com/chandlerc1024/status/879962014860193792
 > For a pretty long time, using gdb, i could not find the heap-buffer-overflow problem under the address sanitizer. Using rr allowed me to roll back in time to the moment the memory was allocated and quickly isolate the problem, since all addresses remained unchanged. Thank you very much for this wonderful tool.
 
 -- @antamel (Anton Melnikov)
+
+> rr not only helped me solve challenging bugs in an unfamiliar codebase, but it also helped me conquer my
+fear of core dumps.
+
+-- @airportyh (Toby Ho)
 ***
 _If you find rr useful, please add your testimonial here!_
