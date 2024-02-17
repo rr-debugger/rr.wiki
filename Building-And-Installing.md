@@ -7,14 +7,14 @@
 Fedora
 ```bash
 sudo dnf install \
-  ccache cmake make gcc gcc-c++ gdb libgcc libgcc.i686 \
+  ccache cmake make gcc gcc-c++ gdb lldb libgcc libgcc.i686 \
   glibc-devel glibc-devel.i686 libstdc++-devel libstdc++-devel.i686 libstdc++-devel.x86_64 \
   python3-pexpect man-pages ninja-build capnproto capnproto-libs capnproto-devel \
   zlib-devel
 ```
 Ubuntu
 ```bash
-sudo apt-get install ccache cmake make g++-multilib gdb \
+sudo apt-get install ccache cmake make g++-multilib gdb lldb \
   pkg-config coreutils python3-pexpect manpages-dev git \
   ninja-build capnproto libcapnp-dev zlib1g-dev
 ```
