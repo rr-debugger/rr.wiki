@@ -36,9 +36,9 @@ Status: confirmed.
 
 Note: Requires a kernel with `CONFIG_TRACEPOINTS` enabled. Has a small (probably unnoticeable) performance impact.
 
-[A kernel module](https://gist.github.com/glandium/01d54cefdb70561b5f6675e08f2990f2) can be used to apply the workaround in a way that prevents SSB mitigation from resetting it.
+[A kernel module](https://github.com/rr-debugger/rr/tree/master/third-party/zen-pmu-workaround) can be used to apply the workaround in a way that prevents SSB mitigation from resetting it.
 
-Download both `Makefile` and `zen_workaround.c` files, and run `make`. Assuming you have all the right packages installed to build kernel modules, and that the path for modules is `/lib/modules/$(uname -r)`.
+In the directory of the module, run `make`. Assuming you have all the right packages installed to build kernel modules, and that the path for modules is `/lib/modules/$(uname -r)`.
 
 Loading the module with `insmod zen_workaround.ko` (as root) should apply the workaround. This can be validated with `scripts/zen_workaround.py --check`.
 
