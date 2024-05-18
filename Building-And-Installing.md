@@ -136,6 +136,7 @@ Be sure to read the [usage instructions](Usage) before running tests.
 Remember to set `perf_event_paranoid` to level 1 or lower, because otherwise many tests will fail.  
 If the tests seem to be hung, then commonly they timed out and `/proc/sys/kernel/yama/ptrace_scope` is set higher than zero.
 Consider running the tests as root or temporarily adjusting the level. This is *not needed* for general rr usage.
+Likewise `/proc/sys/kernel/apparmor_restrict_unprivileged_userns` must be 0 for tests to run correctly, but not for general rr usage.
 
 rr has a suite of tests in `$rr/src/test`. To run them you first need to enter the build directory, and then, depending on the build system you chose, execute a `ninja test` or `make -j$(nproc) test`.
 
