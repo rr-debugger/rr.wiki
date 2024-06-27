@@ -10,7 +10,7 @@ sudo dnf install \
   ccache cmake make gcc gcc-c++ gdb lldb libgcc libgcc.i686 \
   glibc-devel glibc-devel.i686 libstdc++-devel libstdc++-devel.i686 libstdc++-devel.x86_64 \
   python3-pexpect man-pages ninja-build capnproto capnproto-libs capnproto-devel \
-  zlib-devel
+  zlib-devel libzstd-devel
 ```
 Ubuntu
 ```bash
