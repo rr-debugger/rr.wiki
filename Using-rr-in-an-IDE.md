@@ -61,8 +61,6 @@ You can set breakpoints like you would with a normal debugging session. To set h
 
 Use at CLion version 2017.1 or greater, with rr version 5.0 or greater.
 
-The buttons for the reverse-step gdb commands can be added to CLion by installing [UndoDB's plugin](https://plugins.jetbrains.com/clion/plugin/8620-undo-reversible-debugging-integration) for CLion.
-
 1. After you install rr, run the following to save a copy of the gdb initialization script for rr to your home directory. You should also re-run this after installing a new rr release.
 
     ```bash
@@ -90,17 +88,14 @@ The buttons for the reverse-step gdb commands can be added to CLion by installin
 3. Record an rr trace from command line [as usual](Usage). (You could perhaps add a Run configuration in CLion if you are doing this often.)
 4. Enter CLion.
 5. Open `Run` -> `Edit Configurations`
-6. Click the green `+` sign, and add a `GDB Remote Debug` configuration
-7. Under `target remote args`, enter `:50505`, or another port of your choice
-8. For the symbol file, point CLion to the executable that you are running (it is located in the build directory). You can also use the hard link in the rr trace directory, if it is there:
-    ```bash
-    ~/.local/share/rr/latest-trace/mmap_hardlink_3_executable_name
-    ```
-9. Invoke rr:
-    ```bash
-    $ rr replay -s 50505 -k
-    ```
-10. Start debugging in CLion by clicking the debug button. Make sure that the GDB remote configuration is selected.
+6. Click the green `+` sign, and add a `Embedded GDB Server` configuration
+7. Fill in the executable binary with the project binary from the dropdown.
+8. Make the debugger "Bundled GDB".
+8. Under `target remote args`, enter `:50505`, or another port of your choice
+8. Under "GDB Server", enter the path to the `rr` binary
+9. Under "GDB Server args", enter `replay -s 50505 -k`.
+10. Set a breakpoint in your program.
+10. Start debugging in CLion by clicking the debug button, making sure your new debug configuration is selected.
 
 ### Setting up [QtCreator](http://doc.qt.io/qtcreator/)
 
