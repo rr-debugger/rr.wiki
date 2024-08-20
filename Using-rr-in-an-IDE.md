@@ -95,7 +95,7 @@ Use at CLion version 2017.1 or greater, with rr version 5.0 or greater.
 8. Under "GDB Server", enter the path to the `rr` binary
 9. Under "GDB Server args", enter `replay -s 50505 -k`.
 10. Set a breakpoint in your program.
-10. Start debugging in CLion by clicking the debug button, making sure your new debug configuration is selected.
+10. Start debugging in CLion by clicking the debug button, making sure your new debug configuration is selected. If the first try fails with "writing to memory outside diversion session", just try clicking the debug button again.
 
 ### Setting up [QtCreator](http://doc.qt.io/qtcreator/)
 
