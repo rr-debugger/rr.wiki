@@ -91,6 +91,7 @@ Use at CLion version 2017.1 or greater, with rr version 5.0 or greater.
 6. Click the green `+` sign, and add a `Embedded GDB Server` configuration
 7. Fill in the executable binary with the project binary from the dropdown.
 8. Make the debugger "Bundled GDB".
+8. Under "Download executable" select "Never".
 8. Under `target remote args`, enter `:50505`, or another port of your choice
 8. Under "GDB Server", enter the path to the `rr` binary
 9. Under "GDB Server args", enter `replay -s 50505 -k`.
