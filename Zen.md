@@ -1,15 +1,19 @@
 Experimental support for AMD Zen-based CPUs was merged on September 18, 2020.
 
 So far it has been validated to work on:
-- Ryzen 3 3250U
-- Ryzen 5 3600
-- Ryzen 7 1700, 1800X, 2700X, 3700U, 3700X
-- Ryzen 9 3900X, 3950X
-- Ryzen 9 5950X as of [9c5bc8fa](https://github.com/rr-debugger/rr/commit/9c5bc8fa5ee1deb9a4be65d79105a867e9930ece)
-- Ryzen 7 5800HS as of [030e34f8](https://github.com/rr-debugger/rr/commit/030e34f8f78ac32517552644e17ce2eb8cb42e20)
-- Ryzen 7 6800U as of [d4c0e64a8](https://github.com/rr-debugger/rr/commit/d4c0e64a8c0e5e72ba8ee5cc2191bf028e8b3cc1)
-- Ryzen 5 4600H, 4650U
-- Threadripper 2950X, 3970X, 3990X
+
+- Ryzen 7 1700, 1800X (Zen, Summit Ridge)
+- Ryzen 3 3250U (Zen, Dali)
+- Ryzen 7 2700X (Zen+, Pinnacle Ridge)
+- Ryzen 7 3700U (Zen+, Picasso)
+- Ryzen 3600, 3900X, 3950X (Zen 2, Matisse)
+- Ryzen 5 4600H, 4650U (Zen 2, Renoir)
+- Ryzen 9 5950X as of [9c5bc8fa](https://github.com/rr-debugger/rr/commit/9c5bc8fa5ee1deb9a4be65d79105a867e9930ece) (Zen 3, Vermeer)
+- Ryzen 7 5800HS as of [030e34f8](https://github.com/rr-debugger/rr/commit/030e34f8f78ac32517552644e17ce2eb8cb42e20) (Zen 3, Cezanne)
+- Ryzen 7 6800U as of [d4c0e64a8](https://github.com/rr-debugger/rr/commit/d4c0e64a8c0e5e72ba8ee5cc2191bf028e8b3cc1) (Zen 3+, Rembrandt)
+
+- Threadripper 2950X (Zen+, Colfax)
+- Threadripper 3970X, 3990X (Zen 2, Castle Peak)
 
 You may see the following message when running `rr`:
 ```
