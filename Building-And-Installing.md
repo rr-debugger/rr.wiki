@@ -12,6 +12,15 @@ sudo dnf install \
   python3-pexpect man-pages ninja-build capnproto capnproto-libs capnproto-devel \
   zlib-devel libzstd-devel
 ```
+
+Debian
+```
+bash
+sudo apt-get install ccache cmake make g++ gdb lldb \
+  pkg-config coreutils python3-pexpect manpages-dev git \
+  ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev
+```
+
 Ubuntu
 ```bash
 sudo apt-get install ccache cmake make g++-multilib gdb lldb \
