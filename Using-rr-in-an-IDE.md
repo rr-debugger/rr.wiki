@@ -33,7 +33,7 @@ There's two ways to use RR with VSCode. Either use the `C/C++ extension` or `Mid
 }
 ```
 5. Launch the configuration that we've called `Start RR replay` here. Midas will ask you to pick a trace to replay and start that one.
-6. Midas does support normal debugging as well. But for RR debug sessions, extra UI elements are exposed, like `reverse-step`, `reverse-finish`, `run to event`, `set checkpoint`, `reverese-continue`
+6. Midas does support normal debugging as well. But for RR debug sessions, extra UI elements are exposed, like `reverse-step`, `reverse-finish`, `run to event`, `set checkpoint`, `reverse-continue`
 7. To set hardware watchpoints, in the debug console type `watch -l mVar`. All gdb commands are available via the debug console (no additional prefixes etc).
 
 #### C/C++ Extension
