@@ -16,7 +16,27 @@ If your IDE does not run on the same machine as the replay: see [debugging from 
 
 ### Setting up [Visual Studio Code](https://code.visualstudio.com/)
 
+There's two ways to use RR with VSCode. Either use the `C/C++ extension` or `Midas` which was explicitly written for ease of use with RR.
+
 1. Install Visual Studio Code
+#### Midas
+2. Install [Midas](https://marketplace.visualstudio.com/items?itemName=farrese.midas) extension 
+3. The extension will ask you if you want it to manage the RR installation for you. If you answer yes, Midas will download and build RR and also notify you when you can build the newest version (by pulling it from github and building it). If you don't, make sure RR is on `$PATH` and Midas will find RR.
+4. Open launch.json and add
+```json
+{
+  "type": "midas-rr",
+  "request": "attach",
+  "name": "Start RR replay",
+  "cwd": "${workspaceFolder}",
+  "setupCommands": [ "set sysroot /", "set debuginfod enabled off", "set auto-load safe-path /" ]
+}
+```
+5. Launch the configuration that we've called `Start RR replay` here. Midas will ask you to pick a trace to replay and start that one.
+6. Midas does support normal debugging as well. But for RR debug sessions, extra UI elements are exposed, like `reverse-step`, `reverse-finish`, `run to event`, `set checkpoint`, `reverese-continue`.
+7 To set hardware watchpoints, in the debug console type `watch -l mVar`. All gdb commands are available via the debug console (no additional prefixes etc).
+
+#### C/C++ Extension
 2. Install the C/C++ extension (https://code.visualstudio.com/docs/languages/cpp)
 3. Open the directory where your source code reside.
 4. Create a debugging configuration from Debug view (Ctrl+Shift+D) and add the following configuration (this was for debugging firefox, adjust as per your requirements)
