@@ -1,3 +1,5 @@
+**Feb 13, 2025**: [rr 5.9.0 released](https://github.com/mozilla/rr/releases/tag/5.9.0). Many bug fixes. rr now works with `perf_event_paranoid` = 2 (usually the default) with Linux kernels >= 6.10. 
+
 **May 20, 2024**: [rr 5.8.0 released](https://github.com/mozilla/rr/releases/tag/5.8.0). Many bug fixes; initial support for LLDB.
 
 **October 3, 2023**: [rr 5.7.0 released](https://github.com/mozilla/rr/releases/tag/5.7.0). Many bug fixes; no major new features.
