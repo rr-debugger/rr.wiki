@@ -35,7 +35,7 @@ rr uses the CMake build system, which is able to generate multiple build environ
 ```bash
 git clone https://github.com/rr-debugger/rr.git
 mkdir obj && cd obj
-cmake -DCMAKE_BUILD_TYPE=Release ../rr
+cmake -DCMAKE_BUILD_TYPE=Release ..
 ```
 
 Then to use `make` and the system default compiler to build:
