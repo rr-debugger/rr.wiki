@@ -15,7 +15,7 @@ sudo dnf install \
 
 Debian
 ```bash
-sudo apt-get install ccache cmake make g++ gdb lldb \
+sudo apt-get install ccache cmake make g++-multilib gdb lldb \
   pkg-config coreutils python3-pexpect manpages-dev git \
   ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev
 ```
