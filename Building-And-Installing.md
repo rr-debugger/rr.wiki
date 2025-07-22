@@ -86,7 +86,7 @@ Note that you may have to pin the testsuite / your programs to specific cores, e
 
 Linux kernel 4.7 or higher is required (check with `uname -r`). rr 5.6.0 worked with kernel 3.11.
 
-`/proc/sys/kernel/perf_event_paranoid` must be <= 1 for rr to work efficiently (i.e. be able to use `perf` counters). Some distros set it to 2 or higher, in which case you either need to set it to 1 or use `rr record -n`, which is slow.  Temporarily change the setting by running
+rr requires `/proc/sys/kernel/perf_event_paranoid` to be set to a low enough (i.e. more permissive) value for rr to work efficiently (i.e. be able to use `perf` counters). If you have rr 5.9.0 or later _and_ kernel 6.10 or later the required value is <= 2. If either your rr or your kernel is older, the required value is <= 1. Some distros set it to 2 or higher, in which case you may either need to set it to 1 or use `rr record -n`, which is slow.  Temporarily change the setting by running
 ```bash
 $ sudo sysctl kernel.perf_event_paranoid=1
 ```
