@@ -1,6 +1,17 @@
 ## Packages
 
-`rr` is packaged by many Linux distributions, including [Ubuntu](https://packages.ubuntu.com/search?keywords=rr), [Debian](https://packages.debian.org/unstable/main/rr), [Fedora](https://packages.fedoraproject.org/pkgs/rr/rr/), and [Arch](https://aur.archlinux.org/packages/rr). Support for the latest hardware and kernel features may require building rr from Github master.
+`rr` is packaged by many Linux distributions, including [Ubuntu](https://packages.ubuntu.com/search?keywords=rr), [Debian](https://packages.debian.org/unstable/main/rr), [Fedora](https://packages.fedoraproject.org/pkgs/rr/rr/), and [Arch](https://aur.archlinux.org/packages/rr).  
+Support for the latest hardware and kernel features may require building rr from Github master.
+
+## Operating System
+
+To build rr from current git version, the following systems are supported:
+
+RHEL (and RedHat based): RHEL9
+Debian 11 / Ubuntu 20.04 LTS
+Arch (always up to date)
+
+Older versions _may_ work as long as the [kernel is updated](#os-configuration).
 
 ## Dependencies installation
 
@@ -27,6 +38,8 @@ sudo apt-get install ccache cmake make g++-multilib gdb lldb \
   ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev
 ```
 On some old distros such as Ubuntu 14.04 `libcapnp-dev` doesn't include `capnp.pc`. To build rr on such distros, manually install `capnproto` using [the instructions here](https://capnproto.org/install.html#installation-unix). You may need to accommodate `pkg-config` for your distro (e.g. by setting the `PKG_CONFIG_PATH` when invoking `cmake`); see [issue rr#2697](https://github.com/rr-debugger/rr/issues/2697) for more discussion.
+
+Note that those systems are not supported for current RR sources, see [#operating-system]
 
 ## Project building
 
@@ -84,7 +97,8 @@ Note that you may have to pin the testsuite / your programs to specific cores, e
 
 ### OS configuration
 
-Linux kernel 4.7 or higher is required (check with `uname -r`). rr 5.6.0 worked with kernel 3.11.
+Linux kernel 4.7 or later is required (check with `uname -r`), 4.12 or later is highly recommend for its CPUID faulting support.  
+rr 5.6.0 worked with kernel 3.11.
 
 rr requires `/proc/sys/kernel/perf_event_paranoid` to be set to a low enough (i.e. more permissive) value for rr to work efficiently. If you have rr 5.9.0 or later _and_ kernel 6.10 or later the required value is <= 2. If either your rr or your kernel is older, the required value is <= 1. Some distros set it to 2 or higher, in which case you may either need to set it to 1 or use `rr record -n`, which is slow.  Temporarily change the setting by running
 ```bash
