@@ -196,7 +196,7 @@ See this [blog post](http://notes.secretsauce.net/notes/2017/02/24_interfacing-r
 ```
 Check out Seer's RR Wiki.
 
-https://github.com/epasveer/seer/wiki/RR-and-Seer
+https://github.com/epasveer/seer/wiki/Seer-and-RR
 
 ### Debugging from a different host
 
