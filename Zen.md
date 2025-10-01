@@ -12,6 +12,7 @@ So far it has been validated to work on:
 - Ryzen 7 5800HS as of [030e34f8](https://github.com/rr-debugger/rr/commit/030e34f8f78ac32517552644e17ce2eb8cb42e20) (Zen 3, Cezanne)
 - Ryzen 7 6800U as of [d4c0e64a8](https://github.com/rr-debugger/rr/commit/d4c0e64a8c0e5e72ba8ee5cc2191bf028e8b3cc1) (Zen 3+, Rembrandt)
 - Ryzen 7 7840U as of [d9e4547a8](https://github.com/rr-debugger/rr/commit/d9e4547a8e94242b62efe684d55c6edc7690c7ea) (Zen 4, Phoenix)
+- Ryzen 9 7950X3D (Zen4)
 
 - Threadripper 2950X (Zen+, Colfax)
 - Threadripper 3970X, 3990X (Zen 2, Castle Peak)
