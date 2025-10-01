@@ -73,3 +73,9 @@ Now put that modified value in some appropriate location in your grub configurat
 ```
 wrmsr 0xc0011020 0x<modified_value>
 ```
+
+## RDRAND instruction
+
+The `rdrand` instruction does not work with `rr` on AMD Zen, see [this issue](https://github.com/rr-debugger/rr/issues/2862).
+
+This instruction is typically used in cryptography libraries. For some libraries, such as OpenSSL and Systemd, there is a facility to disable the use of `rdrand` and `rr` does so automatically by setting the appropriate environment variable. Otherwise, the user will need to find some way to avoid the use of the `rdrand` instruction, or `rr` on AMD Zen will not work reliably.
