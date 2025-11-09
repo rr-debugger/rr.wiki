@@ -79,44 +79,7 @@ You can set breakpoints like you would with a normal debugging session. To set h
 
 ### Setting up [CLion](https://www.jetbrains.com/clion/)
 
-Use at CLion version 2017.1 or greater, with rr version 5.0 or greater.
-
-1. After you install rr, run the following to save a copy of the gdb initialization script for rr to your home directory. You should also re-run this after installing a new rr release.
-
-    ```bash
-    $ rr gdbinit > ~/.rr_gdbinit
-    ```
-2. Add the following to the `.gdbinit` file in your home directory. Create a new one if it does not exist.
-
-    ```gdb
-    # get around CLion/QtCreator not supporting target extended-remote
-    define target remote
-    target extended-remote $arg0
-    end
-
-    define target hook-extended-remote
-    source ~/.rr_gdbinit
-    end
-
-    # optional: prevent gdb asking for confirmation
-    # when invoking the run command in gdb
-    set confirm off
-
-    set remotetimeout 100000
-
-    ```
-3. Record an rr trace from command line [as usual](Usage). (You could perhaps add a Run configuration in CLion if you are doing this often.)
-4. Enter CLion.
-5. Open `Run` -> `Edit Configurations`
-6. Click the green `+` sign, and add a `Embedded GDB Server` configuration
-7. Fill in the executable binary with the project binary from the dropdown.
-8. Make the debugger "Bundled GDB".
-8. Under "Download executable" select "Never".
-8. Under `target remote args`, enter `:50505`, or another port of your choice
-8. Under "GDB Server", enter the path to the `rr` binary
-9. Under "GDB Server args", enter `replay -s 50505 -k`.
-10. Set a breakpoint in your program.
-10. Start debugging in CLion by clicking the debug button, making sure your new debug configuration is selected. If the first try fails with "writing to memory outside diversion session", just try clicking the debug button again.
+Try [this extension](https://plugins.jetbrains.com/plugin/21572-rr).
 
 ### Setting up [QtCreator](http://doc.qt.io/qtcreator/)
 
