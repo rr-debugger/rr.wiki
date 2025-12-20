@@ -18,9 +18,8 @@ So far it has been validated to work on:
 - Threadripper 3970X, 3990X (Zen 2, Castle Peak)
 
 You may see the following message when running `rr`:
-```
-On Zen CPUs, rr will not work reliably unless you disable the hardware SpecLockMap optimization.
-```
+
+> On Zen CPUs, rr will not work reliably unless you disable the hardware SpecLockMap optimization.
 
 In that case, please run the [`scripts/zen_workaround.py` script](https://github.com/mozilla/rr/blob/master/scripts/zen_workaround.py) from the `rr` repository as root. You will need to rerun this script after each reboot/suspend. If you want the workaround to resist suspend, you may want to check the kernel module below.
 
