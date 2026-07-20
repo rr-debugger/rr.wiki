@@ -9,7 +9,7 @@ Most Aarch64 code has moved on the the LSE atomic instructions, which don't have
 One way to find the execution of these instructions:
 * create a recording using `rr record -F ...`
 * `rr replay`
-** In gdb, run
+* In gdb, run
 ```
 set logging file /tmp/trace
 set logging enabled on
