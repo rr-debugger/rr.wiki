@@ -21,21 +21,21 @@ sudo dnf install \
   ccache cmake make gcc gcc-c++ gdb lldb libgcc libgcc.i686 \
   glibc-devel glibc-devel.i686 libstdc++-devel libstdc++-devel.i686 libstdc++-devel.x86_64 \
   python3-pexpect man-pages ninja-build capnproto capnproto-libs capnproto-devel \
-  zlib-devel libzstd-devel
+  zlib-devel libzstd-devel jq
 ```
 
 Debian
 ```bash
 sudo apt-get install ccache cmake make g++-multilib gdb lldb \
   pkg-config coreutils python3-pexpect manpages-dev git \
-  ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev
+  ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev jq
 ```
 
 Ubuntu
 ```bash
 sudo apt-get install ccache cmake make g++-multilib gdb lldb \
   pkg-config coreutils python3-pexpect manpages-dev git \
-  ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev
+  ninja-build capnproto libcapnp-dev zlib1g-dev libzstd-dev jq
 ```
 On some old distros such as Ubuntu 14.04 `libcapnp-dev` doesn't include `capnp.pc`. To build rr on such distros, manually install `capnproto` using [the instructions here](https://capnproto.org/install.html#installation-unix). You may need to accommodate `pkg-config` for your distro (e.g. by setting the `PKG_CONFIG_PATH` when invoking `cmake`); see [issue rr#2697](https://github.com/rr-debugger/rr/issues/2697) for more discussion.
 
