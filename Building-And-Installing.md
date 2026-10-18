@@ -12,6 +12,7 @@ Debian 11 / Ubuntu 20.04 LTS
 Arch (always up to date)
 
 Older versions _may_ work as long as the [kernel is updated](#os-configuration).
+Please note that a non-system version of a C++ compiler may be necessary there, since C++ 17 compliance is required.
 
 ## Dependencies installation
 
