@@ -43,6 +43,14 @@ Sounds similar to rr/UndoDB but no mention of performance counters (in 2008 they
 * Only replays "in situ" since last "stop the world" epoch. Can't replay across an epoch boundary
 * Assumes no races; if divergence detected, just naively tries to replay hoping this will get the right schedule
 
+[Retrace https://github.com/NMitchem/retrace]
+* Vibecoded
+* MacOS
+* Uses a VM to run the guest code and get syscall traps
+** Doesn't support interruption except at system calls. Seems hard to fix since on Mac VM guests can't use the PMU.
+** Can't start child processes. This could perhaps be fixed.
+* A CLI oriented toward AI agent usage
+
 == In-Kernel Userspace Recording ==
 
 [https://homes.cs.washington.edu/~luisceze/publications/osdi10-dos.pdf Deterministic Process Groups in dOS]
