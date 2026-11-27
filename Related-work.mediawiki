@@ -43,7 +43,7 @@ Sounds similar to rr/UndoDB but no mention of performance counters (in 2008 they
 * Only replays "in situ" since last "stop the world" epoch. Can't replay across an epoch boundary
 * Assumes no races; if divergence detected, just naively tries to replay hoping this will get the right schedule
 
-[Retrace https://github.com/NMitchem/retrace]
+[https://github.com/NMitchem/retrace Retrace]
 * Vibecoded
 * MacOS
 * Uses a VM to run the guest code and get syscall traps
