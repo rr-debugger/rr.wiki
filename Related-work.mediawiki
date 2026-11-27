@@ -43,13 +43,17 @@ Sounds similar to rr/UndoDB but no mention of performance counters (in 2008 they
 * Only replays "in situ" since last "stop the world" epoch. Can't replay across an epoch boundary
 * Assumes no races; if divergence detected, just naively tries to replay hoping this will get the right schedule
 
-[https://github.com/NMitchem/retrace Retrace]
-* Vibecoded
+[https://github.com/kallsyms/warpspeed Warpspeed]
 * MacOS
-* Uses a VM to run the guest code and get syscall traps
+* Uses a single-core VM to run the guest code and get syscall traps
 ** Doesn't support interruption except at system calls. Seems hard to fix since on Mac VM guests can't use the PMU.
 ** Can't start child processes. This could perhaps be fixed.
-* A CLI oriented toward AI agent usage
+** Will be pretty slow for anything that's not totally compute bound, since every single syscall has to transition from the VM guest, through host kernel to host VMM userspace, back to host kernel to execute the syscall, return from host kernel to VMM userspace, then back to VM guest through host kernel
+
+[https://github.com/NMitchem/retrace Retrace]
+* Vibecoded, based on [https://nickgregory.me/post/2024/06/23/warpspeed/ Warpspeed]
+* MacOS
+* A CLI oriented toward AI agent usage with a [https://github.com/NMitchem/retrace/blob/main/plugin/skills/retrace/SKILL.md skill]
 
 == In-Kernel Userspace Recording ==
 
